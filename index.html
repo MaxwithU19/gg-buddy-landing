@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="GG BUDDY: The $1,000/Month Clinic Client System. One niche, three micro-offers, a 90 day roadmap to sell websites, Google review systems and care plans to dental clinics.">
+<link rel="icon" href="assets/img0.png">
+<title>GG BUDDY: The $1,000/Month Clinic Client System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700;800;900&family=Noto+Sans+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#07332F; --volt:#C8F542; --action:#0E7563; --mint:#D9F2E3;
+  --paper:#F7FAF7; --ink:#0A1F1C; --white:#FFFFFF;
+  --shadow:8px 8px 0 var(--deep);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Noto Sans',sans-serif;background:var(--paper);color:var(--ink);
+  font-size:17px;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:900;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--action)}
+.mono{font-family:'Noto Sans Mono',monospace}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{padding:84px 0}
+.kicker{font-family:'Noto Sans Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--action);margin-bottom:14px}
+.kicker::before{content:"";display:inline-block;width:26px;height:10px;background:var(--volt);
+  border:2px solid var(--ink);margin-right:10px;vertical-align:-1px}
+h2{font-size:clamp(32px,5vw,52px);margin-bottom:16px}
+.lede{font-size:19px;max-width:680px;color:#23403A}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:13px 26px;
+  font-weight:900;font-size:17px;text-decoration:none;border:3px solid var(--ink);
+  background:var(--volt);color:var(--ink);box-shadow:5px 5px 0 var(--ink);
+  transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:var(--white);color:var(--ink)}
+.btn.small{min-height:44px;padding:8px 18px;font-size:15px}
+.sticker{display:inline-block;font-family:'Noto Sans Mono',monospace;font-weight:700;font-size:13px;
+  letter-spacing:.08em;padding:7px 14px;border:3px solid var(--ink);background:var(--volt);
+  color:var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(-2deg)}
+.sticker.white{background:var(--white);transform:rotate(1.5deg)}
+.sticker.mint{background:var(--mint);transform:rotate(-1deg)}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:var(--deep);color:var(--white);
+  border-bottom:3px solid var(--ink);transition:box-shadow .2s ease}
+nav.scrolled{box-shadow:0 6px 0 rgba(10,31,28,.25)}
+.nav-in{display:flex;align-items:center;gap:26px;min-height:66px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white);font-weight:900;font-size:20px;letter-spacing:.02em;white-space:nowrap}
+.brand .gg{background:var(--volt);color:var(--ink);border:3px solid var(--ink);padding:2px 8px;
+  font-family:'Noto Sans Mono',monospace;font-size:16px;box-shadow:3px 3px 0 var(--ink)}
+.brand em{font-style:normal;color:var(--volt)}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{color:var(--white);text-decoration:none;font-weight:700;font-size:15px;
+  padding:10px 12px;min-height:44px;display:inline-flex;align-items:center}
+.nav-links a:hover{color:var(--volt)}
+.nav .btn{margin-left:8px}
+.burger{display:none;margin-left:auto;background:var(--volt);border:3px solid var(--ink);
+  width:46px;height:46px;font-size:20px;font-weight:900;cursor:pointer;color:var(--ink)}
+/* hero */
+.hero{background:var(--deep);color:var(--white);padding:64px 0 76px;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;inset:auto 0 0 auto;width:46%;height:70%;
+  background-image:radial-gradient(rgba(200,245,66,.20) 2.2px,transparent 2.6px);
+  background-size:18px 18px;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;position:relative;z-index:1}
+.hero .kicker{color:var(--volt)}
+.hero h1{font-size:clamp(58px,10vw,118px);letter-spacing:-.02em}
+.hero h1 .buddy{color:var(--volt)}
+.hero-sub{font-size:clamp(24px,3.6vw,38px);font-weight:800;margin:14px 0 12px;line-height:1.2}
+.hero-promise{font-size:19px;color:var(--mint);max-width:560px}
+.hero-badges{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0 6px}
+.price-line{display:flex;align-items:baseline;gap:14px;margin:26px 0 18px;flex-wrap:wrap}
+.price-line .now{font-size:46px;font-weight:900;color:var(--volt)}
+.price-line .was{font-size:22px;color:var(--mint);text-decoration:line-through}
+.price-line .tag{font-family:'Noto Sans Mono',monospace;font-size:13px;letter-spacing:.1em;color:var(--mint)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
+.trust{margin-top:22px;font-family:'Noto Sans Mono',monospace;font-size:13.5px;color:var(--mint);letter-spacing:.04em}
+.hero-art{position:relative;justify-self:center;width:min(400px,100%)}
+.hero-art .cover{width:100%;aspect-ratio:900/1274;object-fit:cover;border:4px solid var(--ink);box-shadow:14px 14px 0 var(--volt);transform:rotate(2deg)}
+.hero-art .float-badge{position:absolute;left:-26px;bottom:38px;transform:rotate(-5deg)}
+.hero-art .float-star{position:absolute;right:-18px;top:-24px;width:118px;transform:rotate(7deg);
+  filter:drop-shadow(4px 4px 0 rgba(10,31,28,.55))}
+/* stat strip */
+.stats{background:var(--mint);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:44px 0 30px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.stat .num{font-size:clamp(42px,5.5vw,62px);font-weight:900;color:var(--deep);line-height:1}
+.stat .num .pct{color:var(--action)}
+.stat p{font-weight:700;margin-top:8px;max-width:240px}
+.sources{margin-top:26px;font-family:'Noto Sans Mono',monospace;font-size:12.5px;color:#2C4A44}
+/* cards */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+.card{background:var(--white);border:3px solid var(--ink);box-shadow:var(--shadow);padding:28px;
+  transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translate(-3px,-3px);box-shadow:12px 12px 0 var(--deep)}
+.card h3{font-size:23px;margin-bottom:10px}
+.card p{color:#23403A}
+.card .pose{width:150px;margin:-6px auto 14px}
+.card .pain-tag{font-family:'Noto Sans Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--action)}
+/* buddy */
+.buddy-sec{background:var(--deep);color:var(--white)}
+.buddy-sec .kicker{color:var(--volt)}
+.buddy-sec .lede{color:var(--mint)}
+.buddy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+.buddy-card{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--volt);
+  padding:26px;text-align:center;transition:transform .18s ease}
+.buddy-card:hover{transform:translateY(-5px) rotate(-.5deg)}
+.buddy-card img{width:190px;margin:0 auto 10px}
+.buddy-card .verb{font-family:'Noto Sans Mono',monospace;font-weight:700;letter-spacing:.2em;color:var(--action);font-size:13px}
+.buddy-card h3{font-size:24px;margin:6px 0 8px}
+.buddy-card p{color:#23403A}
+/* offers */
+.offer{display:flex;flex-direction:column}
+.offer .offer-no{font-family:'Noto Sans Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.16em;color:var(--action)}
+.offer ul{margin:14px 0;padding-left:0;list-style:none}
+.offer li{padding:5px 0 5px 30px;position:relative;color:#23403A}
+.offer li::before{content:"✓";position:absolute;left:0;top:3px;width:20px;height:20px;background:var(--volt);
+  border:2px solid var(--ink);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.offer .for{font-size:15px;background:var(--mint);border:2px solid var(--ink);padding:10px 14px;margin-top:auto}
+.offer .price{margin-top:18px;border-top:3px dashed var(--action);padding-top:14px}
+.offer .price .inr{font-size:26px;font-weight:900;color:var(--deep)}
+.offer .price .usd{font-family:'Noto Sans Mono',monospace;font-weight:700;color:var(--action)}
+/* math */
+.math-sec{background:var(--mint);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.models{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:44px}
+.model{background:var(--white);border:3px solid var(--ink);box-shadow:var(--shadow);padding:26px}
+.model h3{font-size:21px;margin-bottom:16px}
+.stack{display:flex;flex-direction:column;gap:8px}
+.block{border:3px solid var(--ink);padding:10px 14px;font-weight:800;display:flex;justify-content:space-between;gap:10px}
+.block.site{background:var(--deep);color:var(--white)}
+.block.care{background:var(--mint)}
+.block.engine{background:var(--paper)}
+.block .amt{font-family:'Noto Sans Mono',monospace}
+.model .total{margin-top:14px;font-size:30px;font-weight:900;color:var(--deep)}
+.model .total span{background:var(--volt);border:3px solid var(--ink);padding:0 10px;box-shadow:3px 3px 0 var(--ink)}
+.model p.note{margin-top:12px;color:#23403A;font-size:15px}
+.funnel-note{margin-top:30px;background:var(--deep);color:var(--white);border:3px solid var(--ink);
+  box-shadow:8px 8px 0 var(--action);padding:24px 28px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.funnel-note img{width:104px;flex:none}
+.funnel-note p{max-width:820px}
+.funnel-note strong{color:var(--volt)}
+/* calculator */
+.calc{margin-top:44px;background:var(--white);border:3px solid var(--ink);box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1.2fr .8fr;overflow:hidden}
+.calc-controls{padding:30px}
+.calc-controls h3{font-size:24px;margin-bottom:6px}
+.calc-controls .sub{color:#23403A;font-size:15px;margin-bottom:22px}
+.ctl{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:2px dashed var(--mint)}
+.ctl label{flex:1;font-weight:800}
+.ctl label small{display:block;font-weight:400;color:#2C4A44;font-family:'Noto Sans Mono',monospace;font-size:12.5px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:44px;height:44px;border:3px solid var(--ink);background:var(--mint);
+  font-size:20px;font-weight:900;cursor:pointer;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.stepper button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.stepper output{font-family:'Noto Sans Mono',monospace;font-weight:700;font-size:22px;min-width:34px;text-align:center}
+.calc-out{background:var(--deep);color:var(--white);padding:30px;display:flex;flex-direction:column;justify-content:center}
+.calc-out .lbl{font-family:'Noto Sans Mono',monospace;font-size:12.5px;letter-spacing:.16em;color:var(--mint)}
+.calc-out .calc-total{font-size:clamp(44px,6vw,64px);font-weight:900;color:var(--volt);line-height:1.05;margin:8px 0}
+.meter{height:22px;border:3px solid var(--ink);background:var(--white);margin:14px 0 10px}
+.meter i{display:block;height:100%;width:0;background:var(--volt);transition:width .35s ease}
+.calc-out p{color:var(--mint);font-size:15px}
+.calc-out .clients{margin-top:14px;font-family:'Noto Sans Mono',monospace;font-size:13px;color:var(--white)}
+/* inside */
+.modules{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:44px;border:3px solid var(--ink);
+  background:var(--white);box-shadow:var(--shadow)}
+.mod{display:flex;gap:16px;padding:16px 20px;border-bottom:2px solid var(--mint);align-items:baseline}
+.mod:nth-child(odd){border-right:2px solid var(--mint)}
+.mod .n{font-family:'Noto Sans Mono',monospace;font-weight:700;color:var(--white);background:var(--action);
+  border:2px solid var(--ink);padding:1px 8px;font-size:13px;white-space:nowrap}
+.mod b{font-size:16.5px}
+.mod span{display:block;color:#2C4A44;font-size:14.5px}
+.roadmap{margin-top:52px}
+.road-track{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:26px}
+.road{position:relative;padding:34px 14px 0;text-align:left}
+.road::before{content:"";position:absolute;top:10px;left:0;right:0;height:8px;background:var(--mint);
+  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.road:first-child::before{left:14px}
+.road:last-child::before{right:14px}
+.road .dot{position:absolute;top:2px;left:14px;width:24px;height:24px;border-radius:50%;
+  background:var(--volt);border:3px solid var(--ink);z-index:1}
+.road .wk{font-family:'Noto Sans Mono',monospace;font-weight:700;font-size:12.5px;letter-spacing:.1em;color:var(--action)}
+.road b{display:block;font-size:16px;line-height:1.3;margin-top:4px}
+.road p{font-size:14px;color:#2C4A44}
+.scenes{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:52px}
+.scene{border:3px solid var(--ink);box-shadow:var(--shadow);background:var(--white)}
+.scene img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.scene figcaption{padding:16px 20px;font-size:15px;color:#23403A}
+.scene figcaption b{color:var(--ink)}
+figure{margin:0}
+/* for / not for */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px}
+.panel{border:3px solid var(--ink);box-shadow:var(--shadow);padding:30px;background:var(--white)}
+.panel.yes{background:var(--mint)}
+.panel h3{font-size:24px;margin-bottom:16px}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li{padding:8px 0 8px 34px;position:relative;color:#1B3833}
+.panel li::before{position:absolute;left:0;top:7px;width:22px;height:22px;border:2px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
+.panel.yes li::before{content:"✓";background:var(--volt)}
+.panel.no li::before{content:"✕";background:var(--white)}
+/* proof */
+.proof{background:var(--deep);color:var(--white)}
+.proof .kicker{color:var(--volt)}
+.proof-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center}
+.proof p{color:var(--mint);font-size:19px;max-width:620px}
+.proof .honest{margin-top:22px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);
+  box-shadow:8px 8px 0 var(--volt);padding:22px 26px;font-weight:700}
+.proof .honest span{background:var(--volt);padding:0 6px}
+.proof-art{justify-self:center;width:min(320px,100%)}
+.proof-art img{border:4px solid var(--ink);box-shadow:12px 12px 0 var(--volt);transform:rotate(-2deg)}
+/* pricing */
+.price-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;margin-top:44px;align-items:stretch}
+.price-card{background:var(--deep);color:var(--white);border:3px solid var(--ink);
+  box-shadow:10px 10px 0 var(--action);padding:34px;position:relative}
+.price-card .founding{position:absolute;top:-18px;right:22px}
+.price-card .big{font-size:76px;font-weight:900;color:var(--volt);line-height:1}
+.price-card .reg{color:var(--mint);margin:10px 0 4px}
+.price-card .reg s{font-weight:800}
+.price-card .india{font-family:'Noto Sans Mono',monospace;font-size:14px;color:var(--mint)}
+.price-card .btn{margin-top:26px;width:100%;justify-content:center}
+.fee-note{margin-top:18px;font-size:13px;color:var(--mint);font-family:'Noto Sans Mono',monospace;line-height:1.6}
+.included h3{font-size:24px;margin-bottom:16px}
+.included ul{list-style:none;margin:0;padding:0}
+.included li{padding:9px 0 9px 34px;position:relative;border-bottom:2px dashed var(--mint);color:#1B3833}
+.included li::before{content:"✓";position:absolute;left:0;top:8px;width:22px;height:22px;background:var(--volt);
+  border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
+/* faq */
+.faq-list{margin-top:40px;border:3px solid var(--ink);background:var(--white);box-shadow:var(--shadow)}
+.faq-item{border-bottom:2px solid var(--mint)}
+.faq-item:last-child{border-bottom:none}
+.faq-q{width:100%;text-align:left;background:none;border:none;cursor:pointer;font-family:inherit;
+  font-size:18px;font-weight:800;color:var(--ink);padding:20px 24px;min-height:56px;
+  display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq-q .plus{flex:none;width:32px;height:32px;border:3px solid var(--ink);background:var(--volt);
+  display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;transition:transform .25s ease}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a p{padding:0 24px 22px;color:#23403A;max-width:820px}
+/* final */
+.final{background:var(--deep);color:var(--white);text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(200,245,66,.14) 2.2px,transparent 2.6px);background-size:20px 20px}
+.final .wrap{position:relative}
+.final img.celebrate{width:210px;margin:0 auto 8px}
+.final h2{font-size:clamp(36px,6vw,64px)}
+.final h2 .volt{color:var(--volt)}
+.final p{color:var(--mint);font-size:19px;max-width:620px;margin:0 auto 30px}
+footer{background:var(--ink);color:var(--mint);padding:36px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot{display:flex;flex-wrap:wrap;gap:16px 34px;align-items:center;justify-content:space-between;font-size:14.5px}
+.foot .brand{font-size:17px}
+.foot .disc{max-width:760px;font-size:13px;line-height:1.6}
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition:none!important}
+}
+@media (max-width:960px){
+  .hero-grid,.proof-grid,.price-grid,.calc{grid-template-columns:1fr}
+  .cards3,.buddy-grid,.models{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .modules,.scenes,.two{grid-template-columns:1fr}
+  .mod:nth-child(odd){border-right:none}
+  .road-track{grid-template-columns:1fr 1fr;gap:8px 0}
+  .hero-art{margin-top:14px}
+  section{padding:60px 0}
+}
+@media (max-width:760px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--deep);
+    flex-direction:column;padding:10px 20px 18px;border-bottom:3px solid var(--ink)}
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:17px}
+  .burger{display:block}
+  nav .btn{display:none}
+  .stats-grid{gap:22px}
+  .hero{padding:44px 0 60px}
+  .hero-art .float-badge{left:-4px}
+  .hero-art .float-star{right:-4px;width:96px}
+  .ctl{gap:10px}
+  .funnel-note img{width:84px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="gg">GG</span><em>BUDDY</em></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#system">The System</a>
+      <a href="#offers">The 3 Offers</a>
+      <a href="#inside">Inside</a>
+      <a href="#proof">Proof</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn small" href="gg-buddy-course.pdf">Get the course</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">One niche. Three micro-offers. Ninety days.</p>
+      <h1>GG <span class="buddy">BUDDY</span></h1>
+      <p class="hero-sub">The $1,000/Month Clinic Client System</p>
+      <p class="hero-promise">Sell websites, Google review systems and monthly care plans to dental clinics, with exact pricing, copy-ready scripts and a week by week plan. No fluff, no guru maths.</p>
+      <div class="hero-badges">
+        <span class="sticker">$1,000 TARGET</span>
+        <span class="sticker white">BOOKED ★★★★★</span>
+        <span class="sticker mint">5 STAR SYSTEM</span>
+      </div>
+      <div class="price-line">
+        <span class="now">$29</span>
+        <span class="was">$49</span>
+        <span class="tag">FOUNDING PRICE<br>INDIA TEST ₹999 TO ₹1,499</span>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn" href="gg-buddy-course.pdf">Get the course</a>
+        <a class="btn ghost" href="#inside">See inside</a>
+      </div>
+      <p class="trust">42 PAGE ILLUSTRATED COURSE · NO FLUFF · NO FAKE TESTIMONIALS</p>
+    </div>
+    <div class="hero-art">
+      <img class="cover" src="assets/img1.jpeg" alt="GG BUDDY course cover: Buddy the mascot in front of a dental clinic with a booked-out calendar board and five stars">
+      <img class="float-star" src="assets/img2.webp" alt="Buddy holding five gold stars">
+      <span class="sticker float-badge">BOOKED OUT</span>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="num"><span class="count" data-to="97">0</span><span class="pct">%</span></div><p>of consumers read local reviews before choosing</p></div>
+      <div class="stat reveal"><div class="num"><span class="count" data-to="54">0</span><span class="pct">%</span></div><p>visit the website after reading positive reviews</p></div>
+      <div class="stat reveal"><div class="num"><span class="count" data-to="19">0</span><span class="pct">%</span></div><p>of Indian MSMEs have a website at all</p></div>
+      <div class="stat reveal"><div class="num"><span class="count" data-to="73">0</span><span class="pct">%</span></div><p>of local searches start on a phone</p></div>
+    </div>
+    <p class="sources">SOURCES: BRIGHTLOCAL 2026 (REVIEWS, MOBILE SEARCH) · RIS/KANTAR INDIA MSME SURVEY, 2,882 FIRMS (WEBSITES). FULL CITATIONS AND LIMITS INSIDE THE COURSE.</p>
+  </div>
+</div>
+
+<section id="system">
+  <div class="wrap">
+    <p class="kicker reveal">The problem</p>
+    <h2 class="reveal">Stop selling “a website” to everyone.</h2>
+    <p class="lede reveal">Generic freelancing means competing with the whole internet for vague work. GG BUDDY picks one niche where one new patient is worth real money, where bookings and reviews decide who gets chosen, and where plenty of good clinics still have a weak website or none at all.</p>
+    <div class="cards3">
+      <article class="card reveal">
+        <img class="pose" src="assets/img3.webp" alt="Buddy holding a phone with a booked calendar">
+        <p class="pain-tag">PAIN 01 · INVISIBLE</p>
+        <h3>Patients search. The clinic does not show up.</h3>
+        <p>Most local searches start on a phone, and reviews decide the shortlist. A clinic with no site and a thin Google profile loses the patient before the phone ever rings.</p>
+      </article>
+      <article class="card reveal">
+        <img class="pose" src="assets/img4.webp" alt="Buddy holding a QR review card">
+        <p class="pain-tag">PAIN 02 · UNTRUSTED</p>
+        <h3>Good treatment, weak proof.</h3>
+        <p>Happy patients rarely leave reviews on their own. Without a simple ask system, a great clinic looks average next to a competitor with a wall of five stars.</p>
+      </article>
+      <article class="card reveal">
+        <img class="pose" src="assets/img5.webp" alt="Buddy giving a thumbs up next to a rising chart">
+        <p class="pain-tag">PAIN 03 · FORGOTTEN</p>
+        <h3>Past patients never come back.</h3>
+        <p>Recall reminders, review replies and small updates keep chairs filled month after month. Most clinics do none of it consistently. That gap is your retainer.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="buddy-sec">
+  <div class="wrap">
+    <p class="kicker reveal">Meet your buddy</p>
+    <h2 class="reveal">Book. Shine. Grow.</h2>
+    <p class="lede reveal">Buddy is the mascot of the system, and the three poses are the whole business model. Three small offers, sold in order, to one kind of client.</p>
+    <div class="buddy-grid">
+      <article class="buddy-card reveal">
+        <img src="assets/img6.webp" alt="Buddy holding a booking calendar phone">
+        <p class="verb">BOOK</p>
+        <h3>The Booked-Out Website</h3>
+        <p>A fast, mobile first site with WhatsApp or online booking built in, so searches turn into appointments.</p>
+      </article>
+      <article class="buddy-card reveal">
+        <img src="assets/img7.webp" alt="Buddy holding five gold stars">
+        <p class="verb">SHINE</p>
+        <h3>The 5-Star Google Engine</h3>
+        <p>Profile cleanup plus an ethical review request system. QR card, follow-up message, reply templates. No fake reviews, ever.</p>
+      </article>
+      <article class="buddy-card reveal">
+        <img src="assets/img8.webp" alt="Buddy celebrating with confetti">
+        <p class="verb">GROW</p>
+        <h3>The Care Plan Retainer</h3>
+        <p>Recall and reactivation every month, so one happy clinic becomes recurring revenue instead of a one-off project.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="offers">
+  <div class="wrap">
+    <p class="kicker reveal">The 3 offers</p>
+    <h2 class="reveal">Three small offers. Nothing else until $1,000.</h2>
+    <p class="lede reveal">Each offer is packaged, priced and deliverable in days. The course gives you the exact scope, the demo, the scripts and the delivery checklist for all three.</p>
+    <div class="cards3">
+      <article class="card offer reveal">
+        <p class="offer-no">OFFER 01 · BOOK</p>
+        <h3>Booked-Out Website</h3>
+        <ul>
+          <li>Fast, mobile first clinic website</li>
+          <li>Clear services and trust signals</li>
+          <li>WhatsApp or online booking built in</li>
+          <li>Demo-first pitch, built before you sell</li>
+        </ul>
+        <p class="for"><b>For:</b> clinics with no website, or one that embarrasses them on a phone.</p>
+        <p class="price"><span class="inr">₹14,999 to ₹24,999</span><br><span class="usd">$499 TO $999 · ONE-TIME</span></p>
+      </article>
+      <article class="card offer reveal">
+        <p class="offer-no">OFFER 02 · SHINE</p>
+        <h3>5-Star Google Engine</h3>
+        <ul>
+          <li>Google profile cleanup and photos</li>
+          <li>QR tent card for the front desk</li>
+          <li>Review request and follow-up messages</li>
+          <li>Reply templates for every rating</li>
+        </ul>
+        <p class="for"><b>For:</b> good clinics with too few reviews to win the shortlist.</p>
+        <p class="price"><span class="inr">₹7,999 to ₹14,999</span><br><span class="usd">$249 TO $499 · ONE-TIME</span></p>
+      </article>
+      <article class="card offer reveal">
+        <p class="offer-no">OFFER 03 · GROW</p>
+        <h3>Recall &amp; Reactivation Care Plan</h3>
+        <ul>
+          <li>Recall reminders for past patients</li>
+          <li>Review replies handled monthly</li>
+          <li>Small website updates included</li>
+          <li>Simple monthly report the owner reads</li>
+        </ul>
+        <p class="for"><b>For:</b> every clinic you have already helped. This is the recurring base.</p>
+        <p class="price"><span class="inr">₹9,999 to ₹19,999/mo</span><br><span class="usd">$299 TO $599/MO · RETAINER</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="math-sec">
+  <div class="wrap">
+    <p class="kicker reveal">The $1,000 math</p>
+    <h2 class="reveal">Exact models, not “just get one client”.</h2>
+    <p class="lede reveal">The course shows four worked models with funnel numbers and labelled assumptions. Here are three of them.</p>
+    <div class="models">
+      <article class="model reveal">
+        <h3>Model A · Hybrid month</h3>
+        <div class="stack">
+          <div class="block site"><span>1 website</span><span class="amt">$500</span></div>
+          <div class="block care"><span>Care plan</span><span class="amt">$250</span></div>
+          <div class="block care"><span>Care plan</span><span class="amt">$250</span></div>
+        </div>
+        <p class="total">= <span>$1,000</span></p>
+        <p class="note">Balanced. Half recurring, half new sales. The model the 90 day plan aims at first.</p>
+      </article>
+      <article class="model reveal">
+        <h3>Model B · Recurring base</h3>
+        <div class="stack">
+          <div class="block care"><span>Care plan × 4 clinics</span><span class="amt">4 × $250</span></div>
+        </div>
+        <p class="total">= <span>$1,000/mo</span></p>
+        <p class="note">Four retainer clients and the month starts at $1,000 before you sell anything new.</p>
+      </article>
+      <article class="model reveal">
+        <h3>Model C · India hybrid</h3>
+        <div class="stack">
+          <div class="block site"><span>2 setups</span><span class="amt">2 × ₹24,999</span></div>
+          <div class="block care"><span>4 care plans</span><span class="amt">4 × ₹9,999</span></div>
+        </div>
+        <p class="total">= <span>₹89,994</span></p>
+        <p class="note">Roughly $1,000 depending on the exchange rate. Check the live rate; never quote a fixed conversion.</p>
+      </article>
+    </div>
+    <div class="funnel-note reveal">
+      <img src="assets/img9.webp" alt="Buddy waving hello">
+      <p><strong>The uncomfortable part, in writing:</strong> cold outreach reply rates are low single digits, so the plan is built on volume with personalisation. Twenty personalised outreaches a day, logged daily. Around <strong>200 outreaches per client</strong> at the clearly labelled planning assumptions. You will know your numbers every week, so you will know exactly which bottleneck to fix.</p>
+    </div>
+
+    <div class="calc reveal" aria-label="Interactive $1,000 planning calculator">
+      <div class="calc-controls">
+        <h3>Run your own month</h3>
+        <p class="sub">A planning tool, not a promise. Prices use the course model floors: $500 website, $250 review engine, $250 care plan.</p>
+        <div class="ctl">
+          <label for="cSite">Websites sold<small>$500 EACH · ONE-TIME</small></label>
+          <div class="stepper"><button type="button" data-step="-1" data-for="cSite" aria-label="Fewer websites">−</button><output id="cSite">1</output><button type="button" data-step="1" data-for="cSite" aria-label="More websites">+</button></div>
+        </div>
+        <div class="ctl">
+          <label for="cEngine">Review engines sold<small>$250 EACH · ONE-TIME</small></label>
+          <div class="stepper"><button type="button" data-step="-1" data-for="cEngine" aria-label="Fewer review engines">−</button><output id="cEngine">0</output><button type="button" data-step="1" data-for="cEngine" aria-label="More review engines">+</button></div>
+        </div>
+        <div class="ctl">
+          <label for="cCare">Care plan clients<small>$250/MO EACH · RECURRING</small></label>
+          <div class="stepper"><button type="button" data-step="-1" data-for="cCare" aria-label="Fewer care plan clients">−</button><output id="cCare">2</output><button type="button" data-step="1" data-for="cCare" aria-label="More care plan clients">+</button></div>
+        </div>
+      </div>
+      <div class="calc-out">
+        <p class="lbl">YOUR PLANNED MONTH</p>
+        <p class="calc-total" id="calcTotal">$1,000</p>
+        <div class="meter" role="img" aria-label="Progress toward the $1,000 target"><i id="calcMeter"></i></div>
+        <p id="calcMsg">Target reached on paper. Now the outreach has to match it.</p>
+        <p class="clients" id="calcClients">3 CLINICS TOUCHED · $500 OF IT RECURRING</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="wrap">
+    <p class="kicker reveal">Inside the course</p>
+    <h2 class="reveal">Modules 0 to 12, each ending in a Mandatory Doing.</h2>
+    <p class="lede reveal">Every module has an objective, numbers to hit, a checklist and the common mistakes. Read it in an evening, then run the 90 day plan.</p>
+    <div class="modules reveal">
+      <div class="mod"><span class="n">M0</span><div><b>The Math &amp; The Promise</b><span>Four $1,000 models and the honest funnel</span></div></div>
+      <div class="mod"><span class="n">M1</span><div><b>Why Dental Clinics Win</b><span>Patient economics, reviews, the gap you sell into</span></div></div>
+      <div class="mod"><span class="n">M2</span><div><b>Requirements &amp; Setup</b><span>7 day skill sprint, ₹0 / ₹2,000 / ₹10,000 budget tiers</span></div></div>
+      <div class="mod"><span class="n">M3</span><div><b>Build the Demo That Sells</b><span>A clinic demo that pitches before you speak</span></div></div>
+      <div class="mod"><span class="n">M4</span><div><b>The 3 Offers &amp; Pricing</b><span>Packages, price rules, the ₹29,999 bundle anchor</span></div></div>
+      <div class="mod"><span class="n">M5</span><div><b>Finding Clinics Worth Contacting</b><span>The prospecting scorecard, who to contact first</span></div></div>
+      <div class="mod"><span class="n">M6</span><div><b>Outreach That Gets Replies</b><span>Walk-in, WhatsApp, email, DM and follow-up scripts</span></div></div>
+      <div class="mod"><span class="n">M7</span><div><b>The 15-Minute Sales Call</b><span>Step by step, with objection replies</span></div></div>
+      <div class="mod"><span class="n">M8</span><div><b>Delivery in 7 Days</b><span>Website and Google engine, day by day</span></div></div>
+      <div class="mod"><span class="n">M9</span><div><b>Retainer &amp; Reviews Engine</b><span>Recall, reactivation and monthly reporting</span></div></div>
+      <div class="mod"><span class="n">M10</span><div><b>The 90-Day Roadmap</b><span>Week by week, daily doings, KPI dashboard</span></div></div>
+      <div class="mod"><span class="n">M11</span><div><b>Scripts &amp; Templates Appendix</b><span>Proposal, invoice notes, review requests, reports</span></div></div>
+      <div class="mod"><span class="n">M12</span><div><b>Selling GG BUDDY Itself</b><span>Pricing a course like this, Gumroad fee math</span></div></div>
+      <div class="mod"><span class="n">+</span><div><b>Resources, Sources &amp; Notes</b><span>Every stat cited, with its limits stated</span></div></div>
+    </div>
+
+    <div class="roadmap reveal">
+      <p class="kicker">The 90 day roadmap</p>
+      <h3 style="font-size:28px">Ninety days, one sequence.</h3>
+      <div class="road-track">
+        <div class="road"><span class="dot"></span><span class="wk">WEEK 1 TO 2</span><b>Demo and 100 leads</b><p>Skill sprint, demo live, lead sheet scored.</p></div>
+        <div class="road"><span class="dot"></span><span class="wk">WEEK 3 TO 4</span><b>Outreach block 1</b><p>20 a day plus follow-ups. 240 outreaches.</p></div>
+        <div class="road"><span class="dot"></span><span class="wk">WEEK 5 TO 6</span><b>First clients</b><p>Sales calls, first delivery, first payment.</p></div>
+        <div class="road"><span class="dot"></span><span class="wk">WEEK 7 TO 8</span><b>Proof and price up</b><p>Outreach block 2, testimonial, 2 to 3 clinics.</p></div>
+        <div class="road"><span class="dot"></span><span class="wk">WEEK 9 TO 10</span><b>Care plans running</b><p>Reports out, referrals asked, base building.</p></div>
+        <div class="road"><span class="dot"></span><span class="wk">WEEK 11 TO 13</span><b>Bundle first, review</b><p>Outreach block 3, fix the weakest KPI.</p></div>
+      </div>
+      <p class="sources">A SEQUENCE, NOT A PROMISE. DO NOT SKIP TO WEEK 7 TACTICS BEFORE WEEK 3 VOLUME EXISTS.</p>
+    </div>
+
+    <div class="scenes">
+      <figure class="scene reveal">
+        <img src="assets/img10.jpeg" alt="Illustration of Buddy at a dental clinic reception with a QR review card and booked calendar" loading="lazy">
+        <figcaption><b>Inside Module 1:</b> the clinic you are selling into. Booked calendar on the wall, QR review card on the desk, five stars doing the quiet selling.</figcaption>
+      </figure>
+      <figure class="scene reveal">
+        <img src="assets/img11.jpeg" alt="Illustration of a student at a night desk with a laptop map of clinics and Buddy pointing at the roadmap" loading="lazy">
+        <figcaption><b>Inside Module 6:</b> the nightly desk. Map of clinics, messages going out, roadmap on the board. Twenty outreaches, logged, every day.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker reveal">Honest fit check</p>
+    <h2 class="reveal">Who this is for. And who it is not.</h2>
+    <div class="two">
+      <div class="panel yes reveal">
+        <h3>This is for you if</h3>
+        <ul>
+          <li>You can build a clean website, or will learn in the 7 day sprint</li>
+          <li>You want one niche and a daily plan instead of 40 random tactics</li>
+          <li>You are tired of competing for generic small business work</li>
+          <li>You are India first, with pricing that also adapts to US, UK and AU clinics</li>
+        </ul>
+      </div>
+      <div class="panel no reveal">
+        <h3>This is not for you if</h3>
+        <ul>
+          <li>You want passive income or a guarantee. This is a service business</li>
+          <li>You want fake reviews, spam blasts or patient data shortcuts</li>
+          <li>You are unwilling to do outreach. The system runs on volume, not hope</li>
+          <li>You want a secret tactic. There is a demo, a list and follow-ups</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proof" id="proof">
+  <div class="wrap proof-grid">
+    <div>
+      <p class="kicker reveal">Proof, honestly</p>
+      <h2 class="reveal">No client results are claimed yet.</h2>
+      <p class="reveal">Most course pages invent testimonials at exactly this spot. This one does not. The first proof point will be added here once a real clinic result lands: a booking change, a review count change, or a short quote from a clinic owner.</p>
+      <p class="honest reveal">Until then, GG BUDDY is priced as a <span>founding batch</span>. You are buying the system, the math and the scripts, with the numbers shown and the assumptions labelled.</p>
+    </div>
+    <div class="proof-art reveal">
+      <img src="assets/img12.png" alt="GG BUDDY Gumroad cover art with Buddy and the booked-out clinic" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <p class="kicker reveal">Pricing</p>
+    <h2 class="reveal">Founding price, while proof is being earned.</h2>
+    <div class="price-grid">
+      <div class="price-card reveal">
+        <span class="sticker founding">FOUNDING BATCH</span>
+        <p class="mono" style="letter-spacing:.16em;font-size:13px;color:var(--mint)">GG BUDDY COURSE PDF</p>
+        <p class="big">$29</p>
+        <p class="reg">Regular price after the founding batch: <s>$49</s></p>
+        <p class="india">INDIA LAUNCH TEST: ₹999 TO ₹1,499</p>
+        <a class="btn" href="gg-buddy-course.pdf">Get the course</a>
+        <p class="fee-note">SMALL PRINT, FROM MODULE 12: ON A $39 GUMROAD SALE THE SELLER KEEPS ABOUT $33.17 AFTER FEES. THE COURSE SHOWS THE FULL FEE MATH SO YOU CAN PRICE YOUR OWN PRODUCT HONESTLY.</p>
+      </div>
+      <div class="panel included reveal">
+        <h3>What you get</h3>
+        <ul>
+          <li>The full GG BUDDY course: 42 pages, A4, illustrated, with diagrams and checklists</li>
+          <li>Modules 0 to 12, each with an objective, numbers to hit and a Mandatory Doing</li>
+          <li>Copy-ready outreach scripts: walk-in, WhatsApp, email, DM, Day 0 / 2 / 5 / 9 follow-ups</li>
+          <li>The 15 minute sales call, step by step, with objection replies</li>
+          <li>7 day delivery checklists for the website and the Google engine</li>
+          <li>The 90 day week by week roadmap, daily doings and KPI dashboard</li>
+          <li>Templates appendix: proposal, invoice notes, review requests, monthly report</li>
+          <li>Every stat cited with sources and limits, inflated claims called out</li>
+          <li>Lifetime access to this edition, including small updates</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <p class="kicker reveal">Questions</p>
+    <h2 class="reveal">Asked before buying, answered straight.</h2>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Is $1,000 a month guaranteed?<span class="plus">+</span></button>
+        <div class="faq-a"><p>No. Nobody honest can promise that. $1,000 is a target with the math shown: exact pricing models, funnel numbers and labelled assumptions. Your results depend on your city, skill, pricing, outreach volume, follow-up and consistency.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Do I need to know how to code?<span class="plus">+</span></button>
+        <div class="faq-a"><p>You need basic website skills or the willingness to do the 7 day skill sprint in Module 2. The offers are deliberately small and repeatable, and the demo build is broken down day by day.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">What tools do I need, and what do they cost?<span class="plus">+</span></button>
+        <div class="faq-a"><p>The course gives three budget tiers: ₹0, ₹2,000 and ₹10,000. You can start with free tools and a demo, then spend only when a client pays. Requirements and legal basics are covered in Module 2.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">How long does the system take?<span class="plus">+</span></button>
+        <div class="faq-a"><p>The roadmap runs 90 days, week by week: demo and leads first, outreach blocks, first clients around weeks 5 to 6, care plans after that. Timelines vary by city and consistency. It is a sequence, not a promise.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Is this only for India?<span class="plus">+</span></button>
+        <div class="faq-a"><p>No. It is India first, with rupee pricing and WhatsApp led offers, plus dollar pricing and remote scripts for US, UK and AU clinics.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">How is it delivered, and what is the refund policy?<span class="plus">+</span></button>
+        <div class="faq-a"><p>It is a 42 page illustrated PDF, delivered as an instant download once the listing is live. The refund policy will be set at listing time and stated on the checkout page. Nothing is invented here before then.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <img class="celebrate reveal" src="assets/img13.webp" alt="Buddy celebrating with confetti">
+    <h2 class="reveal">Show the demo. Send the follow-up.<br><span class="volt">Fill the chairs.</span></h2>
+    <p class="reveal">That is the whole game. Do the Mandatory Doing checklists for 90 days and you will not be guessing anymore. GG means good game. Here, it also means booked chairs.</p>
+    <a class="btn reveal" href="gg-buddy-course.pdf">Get the course · $29 founding</a>
+    <p class="trust reveal">42 PAGES · MODULES 0 TO 12 · SCRIPTS AND TEMPLATES INCLUDED</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><span class="gg">GG</span><em>BUDDY</em></a>
+    <p>© 2026 GG BUDDY · Built by Manav Karhale</p>
+    <p class="disc">This course is education, not financial, legal or tax advice. It does not guarantee income, clients or results. All money models are planning examples with labelled assumptions. Statistics are cited with sources and limits; verify current figures before quoting them to a client. Follow local laws on messaging, privacy, advertising and healthcare claims in your area.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>10)},{passive:true});
+  var burger=document.getElementById('burger'),links=document.getElementById('navLinks');
+  burger.addEventListener('click',function(){
+    var open=links.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open);
+  });
+  links.addEventListener('click',function(){links.classList.remove('open');burger.setAttribute('aria-expanded','false')});
+
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reveal on scroll */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.01,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  /* animated counters */
+  function count(el){
+    var to=+el.dataset.to;
+    if(reduced){el.textContent=to;return}
+    var t0=null;
+    function tick(t){
+      if(!t0)t0=t;
+      var p=Math.min((t-t0)/1100,1);
+      el.textContent=Math.round(to*(1-Math.pow(1-p,3)));
+      if(p<1)requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var cio=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){count(e.target);cio.unobserve(e.target)}});
+  },{threshold:.5});
+  document.querySelectorAll('.count').forEach(function(el){cio.observe(el)});
+
+  /* calculator */
+  var prices={cSite:500,cEngine:250,cCare:250},caps={cSite:6,cEngine:8,cCare:10};
+  var vals={cSite:1,cEngine:0,cCare:2};
+  var totalEl=document.getElementById('calcTotal'),meter=document.getElementById('calcMeter'),
+      msg=document.getElementById('calcMsg'),clients=document.getElementById('calcClients');
+  function money(n){return '$'+n.toLocaleString('en-US')}
+  function render(){
+    var total=vals.cSite*prices.cSite+vals.cEngine*prices.cEngine+vals.cCare*prices.cCare;
+    var recurring=vals.cCare*prices.cCare;
+    var touched=vals.cSite+vals.cEngine+vals.cCare;
+    totalEl.textContent=money(total);
+    meter.style.width=Math.min(total/1000*100,100)+'%';
+    if(total>=1000){msg.textContent='Target reached on paper. Now the outreach has to match it.'}
+    else if(total>0){msg.textContent=money(1000-total)+' to go. One more care plan client closes most gaps for good.'}
+    else{msg.textContent='Pick a mix. The course models start at one website plus two care plans.'}
+    clients.textContent=touched+(touched===1?' CLINIC':' CLINICS')+' TOUCHED · '+money(recurring)+' OF IT RECURRING';
+    Object.keys(vals).forEach(function(k){document.getElementById(k).textContent=vals[k]});
+  }
+  document.querySelectorAll('.stepper button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var k=btn.dataset.for;
+      vals[k]=Math.max(0,Math.min(caps[k],vals[k]+(+btn.dataset.step)));
+      render();
+    });
+  });
+  render();
+
+  /* faq accordion */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q'),a=item.querySelector('.faq-a');
+    q.addEventListener('click',function(){
+      var open=item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight='0';
+        o.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!open){
+        item.classList.add('open');
+        a.style.maxHeight=a.scrollHeight+'px';
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
